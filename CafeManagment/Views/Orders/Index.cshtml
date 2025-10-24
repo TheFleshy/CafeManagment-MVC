@@ -1,0 +1,100 @@
+﻿@model IEnumerable<CafeManagment.Models.Order>
+@using Microsoft.AspNet.Identity
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<style>
+    .table {
+        color: white;
+    }
+</style>
+
+<h2>Нарачки</h2>
+
+<p>
+    @Html.ActionLink("Креирај нарачка", "Create", null, new { @class = "btn btn-primary" })
+</p>
+
+@Html.AntiForgeryToken()
+
+<table class="table" id="orderTable">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.MenuItem.Name)</th>
+            <th>TableNumber</th>
+            <th>@Html.DisplayNameFor(model => model.CustomerId)</th>
+            <th>@Html.DisplayNameFor(model => model.Quantity)</th>
+            <th>@Html.DisplayNameFor(model => model.Total)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.MenuItem.Name)</td>
+                <td>@Html.DisplayFor(modelItem => item.Table.Number)</td>
+                <td>@Html.DisplayFor(modelItem => item.CustomerId)</td>
+                <td>@Html.DisplayFor(modelItem => item.Quantity)</td>
+                <td>
+                    @if (item.MenuItem != null)
+                    {
+                        @(item.Quantity * item.MenuItem.Price)
+                    }
+                </td>
+                <td>
+                    @if (item.CustomerId == User.Identity.GetUserId() || (User.IsInRole("Manager")))
+                    {
+                        @Html.ActionLink("Edit", "Edit", new { id = item.Id }, new { @class = "btn btn-success" })
+                        <span></span>
+                        @Html.ActionLink("Details", "Details", new { id = item.Id }, new { @class = "btn btn-info" })
+                        <button data-order-id="@item.Id" class="btn btn-danger js-delete">Delete</button>
+                    }
+
+                    else
+                    {
+                        @Html.ActionLink("Details", "Details", new { id = item.Id }, new { @class = "btn btn-info" })
+                    }
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div>
+    @if (User.IsInRole("Manager"))
+    {<a href="~/Orders/DailyReport"><button class="btn btn-primary">Дневен Извештај</button></a>}
+</div>
+
+@section Scripts {
+    <script>
+        $(function () {
+            var table = $("#orderTable").DataTable();
+
+            $("#orderTable tbody").on("click", ".js-delete", function (e) {
+                e.preventDefault();
+
+                if (!confirm("Дали си сигурен дека сакаш да ja избришеш нарачката?")) return;
+
+                var button = $(this);
+                var id = button.data("order-id");
+
+                var row = table.row(button.closest("tr"));
+
+                $.ajax({
+                    url: "/Orders/Delete/" + id,
+                    method: "POST",
+
+                    success: function (result) {
+
+                        row.remove().draw(false);
+                    },
+
+                });
+            });
+        });
+    </script>
+}

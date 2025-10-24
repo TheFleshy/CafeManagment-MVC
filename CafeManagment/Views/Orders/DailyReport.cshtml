@@ -1,0 +1,41 @@
+﻿@model IEnumerable<CafeManagment.Models.Order>
+@{
+    ViewBag.Title = "DailyReport";
+}
+
+<style>
+    .table {
+        color: white;
+    }
+</style>
+
+<h2>Дневен извештај</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Number</th>
+            <th>Customer</th>
+            <th>Quantity</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var order in Model)
+        {
+            <tr>
+                <td>@order.MenuItem.Name</td>
+                <td>@order.Table.Number</td>
+                <td>@order.CustomerId</td>
+                <td>@order.Quantity</td>
+                <td>@order.Total</td>
+                
+
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h3>Вкупна сума: @ViewBag.TotalSum $</h3>
+

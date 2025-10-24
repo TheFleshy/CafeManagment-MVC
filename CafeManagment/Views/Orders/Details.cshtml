@@ -1,0 +1,57 @@
+﻿@model CafeManagment.Models.Order
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Детали за нарачката</h2>
+
+<div>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.MenuItem.Name)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.MenuItem.Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Table.Id)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Table.Id)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CustomerId)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CustomerId)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Quantity)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Quantity)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Total)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Total)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Измени", "Edit", new { id = Model.Id }) |
+    @Html.ActionLink("Врати се назад", "Index")
+</p>

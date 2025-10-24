@@ -1,0 +1,84 @@
+﻿@model CafeManagment.Models.Table
+
+@{
+    ViewBag.Title = "Details";
+
+    float totalSum = 0;
+    if (Model.Orders != null && Model.Orders.Any())
+    {
+        totalSum = Model.Orders.Sum(o => o.Total);
+    }
+}
+
+<style>
+    .table{
+        color: white;
+    }
+</style>
+
+<h2>Детали за масата</h2>
+
+<div>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Number)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Number)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.IsOccupied)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.IsOccupied)
+        </dd>
+
+    </dl>
+</div>
+
+<h1>Нарачки за оваа маса: </h1>
+
+@if (Model.Orders != null && Model.Orders.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Number</th>
+                <th>Customer</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model.Orders)
+            {
+                <tr>
+                    <td>@order.MenuItem.Name</td>
+                    <td>@order.Table.Number</td>
+                    <td>@order.CustomerId</td>
+                    <td>@order.Quantity</td>
+                    <td>@order.Total</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Се уште нема нарачки за оваа маса.</p>
+}
+
+<div>
+    <h1>Вкупна сума: @totalSum $</h1>
+</div>
+
+<p>
+    @Html.ActionLink("Измени", "Edit", new { id = Model.Id }) |
+    @Html.ActionLink("Врати се назад", "Index")
+</p>

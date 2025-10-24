@@ -1,0 +1,127 @@
+﻿@model IEnumerable<CafeManagment.Models.Table>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+@Html.AntiForgeryToken()
+
+<style>
+
+
+    .table{
+        color:white;
+    }
+
+    
+</style>
+
+<h2>Маси</h2>
+
+<p>
+    @Html.ActionLink("Додади маса", "Create", null, new { @class = "btn btn-primary" })
+</p>
+<h1>Тековни Маси</h1>
+<table class="table" id="currentTables">
+    <thead>
+        <tr>
+            <th>Наплати</th>
+            <th>Број на маса</th>
+            <th>Зафатено</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Where(t => !t.IsDeleted))
+        {
+            <tr data-table-id="@item.Id">
+                <td>
+                    <input type="checkbox" class="table-paid-checkbox" data-table-id="@item.Id" />
+                </td>
+                <td>@item.Number</td>
+                <td>@item.IsOccupied</td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { id = item.Id }, new { @class = "btn btn-success" }) |
+                    @Html.ActionLink("Details", "Details", new { id = item.Id }, new { @class = "btn btn-info" }) |
+                    @Html.ActionLink("Delete", "Delete", new { id = item.Id }, new { @class = "btn btn-danger" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h1>Наплатени Маси</h1>
+<table class="table" id="paidTables">
+    <thead>
+        <tr>
+            <th>Платено</th>
+            <th>Број на маса</th>
+            <th>Зафатено</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Where(t => t.IsDeleted))
+        {
+            <tr data-table-id="@item.Id">
+                <td>
+                    <input type="checkbox" checked disabled />
+                </td>
+                <td>@item.Number</td>
+                <td>@item.IsOccupied</td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { id = item.Id }, new { @class = "btn btn-success" }) |
+                    @Html.ActionLink("Details", "Details", new { id = item.Id }, new { @class = "btn btn-info" }) |
+                    @Html.ActionLink("Delete", "Delete", new { id = item.Id }, new { @class = "btn btn-danger" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script type="text/javascript">
+        $(function () {
+            $('#currentTables').on('change', '.table-paid-checkbox', function () {
+                var $checkbox = $(this);
+                var tableId = $checkbox.data('table-id');
+                var isPaid = $checkbox.is(':checked');
+                var $row = $checkbox.closest('tr');
+
+                $.ajax({
+                    url: '@Url.Action("MarkTableAsPaid", "Tables")',
+                    type: 'POST',
+                    data: {
+                        id: tableId,       
+                        isPaid: isPaid,
+                         __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val()
+                    },
+                    success: function (result) {
+                        if (result.success) {
+                            $row.find('.table-paid-checkbox').prop('checked', true).prop('disabled', true);
+                            $('#paidTables tbody').append($row);
+                            alert("Масата е наплатена!");
+                        } else {
+                            alert('Грешка: ' + result.message);
+                            $checkbox.prop('checked', false);
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.log('AJAX Error:', error);
+                        console.log('Status:', status);
+                        console.log('Response:', xhr.responseText);
+                        alert('Серверска грешка: ' + error);
+                        $checkbox.prop('checked', false);
+                    }
+                    
+                });
+            });
+        });
+    </script>
+
+    <script>
+        $(document).ready(function () {
+            $(".table").DataTable();
+        });
+    </script>
+}

@@ -1,0 +1,67 @@
+﻿
+@{
+    ViewBag.Title = "Functionalities";
+}
+
+<style>
+    body {
+        color: black;
+    }
+    #btn-back{
+        display:flex;
+        justify-content: center;
+        margin-top: 3%;
+    }
+</style>
+
+<div class="body-content" style="margin-top: 15px; padding-left: 15px; padding-right: 15px; display: flex; align-items: center; flex-direction: column; ">
+    <div style="max-width: 700px; font-family: Arial, sans-serif;">
+
+        <div style="background: #3e2723; color: white; padding: 16px 20px; font-size: 20px; font-weight: bold; border-radius: 12px 12px 0 0; border-bottom: 1px solid #eee; ">
+            ⚙️ Функционалности
+        </div>
+
+        <div style="border: 1px solid #ddd; border-top: 0; border-radius: 0 0 12px 12px; background: #2b221f " box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+
+            <div style="display:flex; align-items:center; padding:14px 18px; border-bottom:1px solid #eee;">
+                <span style="font-size:22px; margin-right:12px;">💳</span>
+                <p style="margin:0;"><strong>Наплата на маса:</strong> Select копче за наплата (само ако масата не е зафатена). Масата се префрла во табела со наплатени маси и влегува во дневниот извештај.</p>
+            </div>
+
+            <div style="display:flex; align-items:center; padding:14px 18px; border-bottom:1px solid #eee;">
+                <span style="font-size:22px; margin-right:12px;">🍽️</span>
+                <p style="margin:0;"><strong>Креирање на нарачка:</strong> Одбирање од веќе креирани маси. Масата ја креира само најавениот корисник (само тој и менаџер може да ја брише/уредува).</p>
+            </div>
+
+            <div style="display:flex; align-items:center; padding:14px 18px; border-bottom:1px solid #eee;">
+                <span style="font-size:22px; margin-right:12px;">📊</span>
+                <p style="margin:0;"><strong>Дневен извештај:</strong> Копче до страна со сите наплатени маси (продукти, цени, кој ја креирал) каде има и вкупна сума на сите наплатени нарачки</p>
+            </div>
+
+            <div style="display:flex; align-items:center; padding:14px 18px; border-bottom:1px solid #eee;">
+                <span style="font-size:22px; margin-right:12px;">➕</span>
+                <p style="margin:0;"><strong>Додавање артикл:</strong> Само менаџер може да додава артикли со цена (служи за пресметка на вкупна сума на нарачка според количина на артикл и негова цена).</p>
+            </div>
+
+            <div style="display: flex; align-items: center; padding: 14px 18px; border-bottom: 1px solid #eee;">
+                <span style="font-size:22px; margin-right:12px;">ℹ️</span>
+                <p style="margin:0;"><strong>Детали за маса:</strong> При клик на детали за секоја маса, може да се видат сите нарачки за таа маса кои се креирани со детални информации</p>
+            </div>
+
+            <div style="display:flex; align-items:center; padding:14px 18px;">
+                <span style="font-size:22px; margin-right:12px;">🔎</span>
+                <p style="margin:0;"><strong>Филтрирање:</strong> Масите и нарачките може да се филтрираат според број на маса, количина на артикли или вкупна цена на артикл (количина*цена).</p>
+            </div>
+
+        </div>
+        <div id="btn-back">
+            @Html.ActionLink("Врати се назад", "Index", null, new { @class = "btn btn-danger back" })
+        </div>
+    </div>
+</div>
+
+
+
+
+
+

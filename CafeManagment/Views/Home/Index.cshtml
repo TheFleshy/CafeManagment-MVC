@@ -1,0 +1,91 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+
+<main>
+    <h1 style="text-align:center; color:dodgerblue">Cafe Management</h1>
+
+    <hr />
+
+    <h5 style="text-align:center; line-height:1.6; font-weight:normal">
+        Овој проект претставува систем за управување со кафич.
+        Системот овозможува додавање на маси и артикли,
+        како и креирање на нарачки што им помагаат на вработените
+        поефикасно да работат и подобро да се организираат. <br /><br />
+        Дополнително, муштериите имаат можност да ја прегледаат
+        листа на артикли со нивните цени и да го одберат
+        својот омилен пијалок.
+    </h5>
+
+    @*<img src="~/Images/La’s-Cafe.jpg" style="width:100%;"/>*@
+
+
+
+    <div style="justify-content:center; display:flex; margin-top:30px;">
+        <a href="@Url.Action("Functionalities", "Home")" class="btn btn-primary">Функционалности</a>
+        @*<button style="position:center" class="btn btn-primary">Функционалности</button>*@
+    </div>
+</main>
+
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        font-family: 'Segoe UI', sans-serif;
+        color: #fff;
+    }
+
+    body {
+        background-image: url('../../images/home-page.jpg');
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+
+    main {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+/*        background-color: rgba(0, 0, 0, 0.55);*/
+        padding: 40px;
+        box-sizing: border-box;
+    }
+
+    h1 {
+        font-size: 3rem;
+        color: #f8c471;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    h5 {
+        font-size: 1.2rem;
+        line-height: 1.7;
+        max-width: 800px;
+        color: #f0f0f0;
+        margin-bottom: 30px;
+        text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-custom {
+        background-color: #c19a6b;
+        border: none;
+        color: white;
+        padding: 12px 30px;
+        border-radius: 25px;
+        font-size: 1.1rem;
+        text-decoration: none;
+        transition: 0.3s ease;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+        .btn-custom:hover {
+            background-color: #a67b5b;
+            transform: translateY(-2px);
+        }
+</style>

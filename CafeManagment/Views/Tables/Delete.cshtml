@@ -1,0 +1,38 @@
+﻿@model CafeManagment.Models.Table
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+
+<h3>Дали си сигурен дека сакаш да ја отстраниш масата?</h3>
+<div>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Number)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Number)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.IsOccupied)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.IsOccupied)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Избриши" class="btn btn-danger" /> |
+            @Html.ActionLink("Врати се назад", "Index")
+        </div>
+    }
+</div>
